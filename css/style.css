@@ -486,13 +486,6 @@ a.contacto1:hover{
     align-items: center;
 
 }
-.devicon-twitter-original{
-    margin-right: 20px;
-    color: cadetblue;
-    font-size: 15px;
-    background-color:#def1f0;
-    padding:10px;
-}
 .devicon-github-original{
     margin-right: 20px;
     color: cadetblue;
@@ -514,12 +507,6 @@ a.contacto1:hover{
     background-color:#def1f0;
     border-radius: 10px;
     padding:10px;
-
-}
-.contact-items1 > .twitter-c > .devicon-twitter-original:hover{
-background-color: #59b8a9;
-color: #ffffff;
-border-radius: 100px;
 
 }
 input:focus,
@@ -547,11 +534,6 @@ a:focus
 }
 .contact-items1>a:hover{
     color: #59b8a9;
-}
-.contact-items1:hover .devicon-twitter-original {
-    background-color: #59b8a9;
-    color: #ffffff;
-    border-radius: 60px; 
 }
 .contact-items1:hover .devicon-github-original{
     background-color: #59b8a9;
@@ -680,7 +662,7 @@ footer{
         display: none;
     }
 }
-.fa-mail-bulk,.fa-linkedin-in,.fa-github,.fa-twitter
+.fa-mail-bulk,.fa-linkedin-in,.fa-github
 {
     font-size: 25px;
     color:#15a0a0;
@@ -689,7 +671,7 @@ footer{
     padding: 5px;
 }
 
-.fa-mail-bulk:hover,.fa-linkedin-in:hover,.fa-github:hover,.fa-twitter:hover{
+.fa-mail-bulk:hover,.fa-linkedin-in:hover,.fa-github:hover{
     background-color: #15a0a0;
     color: #ffffff;
     border: #ffffff 1px solid;
