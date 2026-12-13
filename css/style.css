@@ -478,13 +478,31 @@ a.contacto1:hover{
     display: flex;
     text-decoration: none;
     color: black;
-    margin: 10px;
     line-height: 0.9;
     font-family:'Montserrat', sans-serif;
     font-weight: 400;
     font-size: 16px;
     align-items: center;
-
+    /* La píldora de :focus envuelve exactamente ícono + texto,
+       con la misma altura en los tres links. El padding se compensa
+       con el margin para que nada cambie de lugar. */
+    width: fit-content;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 4px 18px 4px 4px;
+    margin: 6px 10px 6px 6px;
+    white-space: nowrap;
+}
+/* El ícono del sobre es 5px más angosto: compensamos para alinear el texto */
+.contact-items1>.email-c>.far{
+    margin-right: 25px;
+}
+/* Al hacer click: píldora prolija y el ícono redondo, concéntrico con el borde */
+.contact-items1>a:focus{
+    border-radius: 999px;
+}
+.contact-items1>a:focus i{
+    border-radius: 60px;
 }
 .devicon-github-original{
     margin-right: 20px;
