@@ -535,14 +535,16 @@ a:focus
     outline: 0;
     border-radius: 30px;
 }
-/* Tarjetas de proyectos al hacer click: mismo redondeo que siempre (10px)
-   y un efecto propio, distinto del hover (que solo pinta el borde celeste) */
+/* Tarjetas de proyectos al hacer click: misma forma que las demás
+   (mismo redondeo y borde, sin brillo); solo cambia el color,
+   distinto del celeste del hover */
 .contenedor-imagenes>a.boxes2:focus,
+.contenedor-imagenes>a.boxes2:focus-visible,
 .contenedor-imagenes>a.boxes2:active{
     border-radius: 10px;
-    border-color: #15a0a0;
-    box-shadow: 0 0 0 2px #15a0a0;
-    background-color: #def1f0;
+    border: 1px solid #15a0a0;
+    box-shadow: none;
+    outline: none;
     color: #15a0a0;
 }
 .contact-items1>.github-c>.devicon-github-original:hover{
