@@ -535,6 +535,16 @@ a:focus
     outline: 0;
     border-radius: 30px;
 }
+/* Tarjetas de proyectos al hacer click: mismo redondeo que siempre (10px)
+   y un efecto propio, distinto del hover (que solo pinta el borde celeste) */
+.contenedor-imagenes>a.boxes2:focus,
+.contenedor-imagenes>a.boxes2:active{
+    border-radius: 10px;
+    border-color: #15a0a0;
+    box-shadow: 0 0 0 2px #15a0a0;
+    background-color: #def1f0;
+    color: #15a0a0;
+}
 .contact-items1>.github-c>.devicon-github-original:hover{
     background-color: #59b8a9;
     color: #ffffff;
