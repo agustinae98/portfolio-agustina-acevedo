@@ -259,10 +259,11 @@
     <script>
         // Después de enviar el formulario, FormSubmit vuelve acá con ?enviado=1: muestra el aviso de gracias.
         // Al tocar el mail se copia (en vez de pedir un programa de correo) y avisa "¡Mail copiado!".
+        var textoMailOriginal = document.getElementById('textoMail').innerHTML; // se guarda una sola vez, al cargar
         document.getElementById('copiarMail').addEventListener('click', function (e) {
             if (!navigator.clipboard) return; // si no se puede copiar, abre el correo como antes
             e.preventDefault();
-            var texto = document.getElementById('textoMail'), mail = 'agustina.eacevedo1998@gmail.com', original = texto.innerHTML;
+            var texto = document.getElementById('textoMail'), mail = 'agustina.eacevedo1998@gmail.com', original = textoMailOriginal;
             navigator.clipboard.writeText(mail).then(function () {
                 texto.textContent = '¡Mail copiado!';
                 setTimeout(function () { texto.innerHTML = original; }, 2000);
