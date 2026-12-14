@@ -2,7 +2,7 @@
 
 Mi portfolio personal: quién soy, las tecnologías que uso, mis proyectos y un formulario de contacto. Tiene un diseño **cyberpunk** de neón con **modo oscuro y modo claro**, y se adapta a computadoras, tablets y celulares.
 
-**👉 [Ver el portfolio](https://agustinae98.github.io/portfolio-true/)**
+**👉 [Ver el portfolio](https://agustinae98.github.io/portfolio-agustina-acevedo/)**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -41,7 +41,7 @@ Mi portfolio personal: quién soy, las tecnologías que uso, mis proyectos y un 
 ## Estructura
 
 ```
-portfolio-true/
+portfolio-agustina-acevedo/
 ├── index.html          # la página completa
 ├── css/
 │   ├── style.css       # estilos base y adaptación a celulares
@@ -55,7 +55,7 @@ portfolio-true/
 
 1. Cloná el repositorio:
    ```bash
-   git clone https://github.com/agustinae98/portfolio-true.git
+   git clone https://github.com/agustinae98/portfolio-agustina-acevedo.git
    ```
 2. Abrí `index.html` con doble clic. No hace falta instalar nada.
 
