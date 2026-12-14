@@ -193,7 +193,7 @@
                             </li>
                             <li class="contact-items1"><a href="https://www.linkedin.com/in/agustina-acevedo-24b192172" target="_blank" rel="noopener noreferrer" class="linkedin-c"><i class="devicon-linkedin-plain"></i>
                                     Agustina Acevedo</a></li>
-                            <li class="contact-items1"><a href="mailto:agustina.eacevedo1998@gmail.com" class="email-c"> <i class="far fa-envelope"></i> agustina.eacevedo1998@gmail.com</a></li>
+                            <li class="contact-items1"><a href="mailto:agustina.eacevedo1998@gmail.com" class="email-c" id="copiarMail" title="Copiar mi mail"> <i class="far fa-envelope"></i> <span id="textoMail">agustina.eacevedo1998@gmail.com</span></a></li>
                         </ul>                 
                     </section>
                 </section>
@@ -258,6 +258,16 @@
     <!--Fin del footer-->
     <script>
         // Después de enviar el formulario, FormSubmit vuelve acá con ?enviado=1: muestra el aviso de gracias.
+        // Al tocar el mail se copia (en vez de pedir un programa de correo) y avisa "¡Mail copiado!".
+        document.getElementById('copiarMail').addEventListener('click', function (e) {
+            if (!navigator.clipboard) return; // si no se puede copiar, abre el correo como antes
+            e.preventDefault();
+            var texto = document.getElementById('textoMail'), mail = 'agustina.eacevedo1998@gmail.com';
+            navigator.clipboard.writeText(mail).then(function () {
+                texto.textContent = '¡Mail copiado!';
+                setTimeout(function () { texto.textContent = mail; }, 2000);
+            }, function () { location.href = 'mailto:' + mail; });
+        });
         if (new URLSearchParams(location.search).has('enviado')) {
             document.getElementById('mensajeEnviado').hidden = false;
             history.replaceState(null, '', location.pathname + '#contacto');
