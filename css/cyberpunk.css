@@ -1,0 +1,551 @@
+/* =====================================================================
+   TEMA CYBERPUNK · neón sobre negro
+   Se carga después de style.css y pisa sus colores y efectos.
+   Para volver al diseño anterior: borrar la línea de cyberpunk.css en index.html.
+   ===================================================================== */
+:root {
+    --neg: #05050a;
+    --neg2: #0c0c16;
+    --cian: #00f0ff;
+    --rosa: #ff2bd6;
+    --lima: #c6ff00;
+    --amarillo: #f9f002;
+    --texto: #e8e8ff;
+    --gris: #9a9ab8;
+    --brillo-cian: 0 0 6px var(--cian), 0 0 18px rgba(0, 240, 255, .55);
+    --brillo-rosa: 0 0 6px var(--rosa), 0 0 18px rgba(255, 43, 214, .55);
+}
+
+html { scroll-behavior: smooth; }
+body {
+    background-color: var(--neg);
+    background-image:
+        linear-gradient(rgba(0, 240, 255, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 43, 214, .05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+}
+/* Líneas de monitor viejo sobre toda la página */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+}
+::selection { background: var(--rosa); color: var(--neg); }
+
+/* ---------- Menú ---------- */
+header {
+    background: rgba(5, 5, 10, .82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0, 240, 255, .35);
+    box-shadow: 0 0 24px rgba(0, 240, 255, .18);
+    z-index: 50;
+}
+.barra-menu>li>.contacto11 {
+    color: var(--texto);
+    font-family: 'Orbitron', 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    font-size: 14px;
+    position: relative;
+    transition: color .2s, text-shadow .2s;
+}
+.barra-menu>li>.contacto11::after {
+    content: "";
+    position: absolute;
+    left: 20%; right: 20%; bottom: 2px;
+    height: 2px;
+    background: var(--cian);
+    box-shadow: var(--brillo-cian);
+    transform: scaleX(0);
+    transition: transform .25s;
+}
+.barra-menu>li .contacto11:hover {
+    color: var(--cian);
+    text-shadow: var(--brillo-cian);
+}
+.barra-menu>li .contacto11:hover::after { transform: scaleX(1); }
+a.contacto1 {
+    background: transparent;
+    color: var(--rosa);
+    border: 1px solid var(--rosa);
+    border-radius: 4px;
+    font-family: 'Orbitron', 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    font-size: 14px;
+    box-shadow: var(--brillo-rosa), inset 0 0 10px rgba(255, 43, 214, .3);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+a.contacto1:hover {
+    background: var(--rosa);
+    color: var(--neg);
+}
+
+/* ---------- Presentación ---------- */
+.section-presentacion {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 80vh;          /* ocupa la pantalla y queda centrada en el medio */
+    padding-top: 9rem;          /* más lejos de la barra de arriba */
+    padding-bottom: 1rem;
+    align-items: center;
+}
+.title-skills { padding-top: 2.5rem; }   /* "Mis conocimientos" más cerca de la presentación */
+#holasoy {
+    color: var(--texto);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 3px;
+}
+#mi-name {
+    position: relative;
+    color: var(--cian);
+    font-family: 'Orbitron', 'Fira Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--cian), 0 0 28px rgba(0, 240, 255, .6), 3px 3px 0 var(--rosa);
+    animation: parpadeo 6s infinite;
+}
+/* Efecto glitch: dos copias del nombre que tiemblan en rosa y lima */
+#mi-name::before,
+#mi-name::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding-top: inherit;
+    overflow: hidden;
+    pointer-events: none;
+}
+#mi-name::before {
+    color: var(--rosa);
+    text-shadow: none;
+    transform: translate(-2px, 0);
+    clip-path: inset(0 0 60% 0);
+    animation: glitch-a 3.2s infinite steps(1);
+    opacity: .8;
+}
+#mi-name::after {
+    color: var(--lima);
+    text-shadow: none;
+    transform: translate(2px, 0);
+    clip-path: inset(55% 0 0 0);
+    animation: glitch-b 2.7s infinite steps(1);
+    opacity: .7;
+}
+#mi-name:hover::before { animation-duration: .4s; }
+#mi-name:hover::after { animation-duration: .35s; }
+@keyframes glitch-a {
+    0%, 86%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+    88% { clip-path: inset(10% 0 55% 0); transform: translate(-6px, -1px); }
+    92% { clip-path: inset(40% 0 30% 0); transform: translate(5px, 1px); }
+    96% { clip-path: inset(70% 0 5% 0); transform: translate(-3px, 0); }
+}
+@keyframes glitch-b {
+    0%, 80%, 100% { clip-path: inset(100% 0 0 0); transform: none; }
+    83% { clip-path: inset(60% 0 15% 0); transform: translate(6px, 1px); }
+    89% { clip-path: inset(20% 0 60% 0); transform: translate(-5px, 0); }
+    94% { clip-path: inset(45% 0 35% 0); transform: translate(3px, -1px); }
+}
+@keyframes parpadeo {
+    0%, 19%, 21%, 23%, 80%, 100% { opacity: 1; }
+    20%, 22% { opacity: .55; }
+}
+#mi-descripcion {
+    color: var(--gris);
+    font-family: 'Montserrat', sans-serif;
+}
+#mi-descripcion::after {
+    content: "_";
+    color: var(--lima);
+    margin-left: 4px;
+    animation: cursor 1s infinite steps(1);
+}
+@keyframes cursor { 50% { opacity: 0; } }
+
+.boton-de-presentacion {
+    position: relative;
+    overflow: hidden;
+    color: var(--lima);
+    background: transparent;
+    border: 1px solid var(--lima);
+    border-radius: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    letter-spacing: 3px;
+    width: 180px;
+    box-shadow: 0 0 8px var(--lima), inset 0 0 10px rgba(198, 255, 0, .25);
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    transition: color .2s, background .2s;
+}
+.boton-de-presentacion:hover {
+    background: var(--lima);
+    color: var(--neg);
+}
+.programmer {
+    filter: drop-shadow(0 0 12px rgba(0, 240, 255, .55)) drop-shadow(0 0 30px rgba(255, 43, 214, .35));
+    animation: flotar 5s ease-in-out infinite;
+}
+.images-programmer {
+    background: radial-gradient(circle at 50% 55%, rgba(255, 43, 214, .22), transparent 62%);
+}
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ---------- Títulos de sección ---------- */
+.title-skills,
+.misproyects,
+.title-contact {
+    font-family: 'Orbitron', 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--texto);
+    text-shadow: 0 0 10px rgba(255, 43, 214, .8), 0 0 30px rgba(255, 43, 214, .45);
+}
+.parrafo-skills,
+.descripcion-proyectos,
+.description-c {
+    color: var(--gris);
+    font-weight: 400;
+}
+
+/* ---------- Conocimientos ---------- */
+.section-conocimientos { background: transparent; }
+.boxes {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(0, 240, 255, .07), rgba(255, 43, 214, .05)), var(--neg2);
+    border: 1px solid rgba(0, 240, 255, .45);
+    border-radius: 6px;
+    color: var(--texto);
+    box-shadow: inset 0 0 18px rgba(0, 240, 255, .08);
+    transition: transform .35s, box-shadow .35s, border-color .35s;
+}
+/* Reflejo tipo espejo debajo de la tarjeta (Chrome, Edge, Safari), solo en pantallas grandes */
+@media(min-width:701px){
+    .boxes {
+        -webkit-box-reflect: below 4px linear-gradient(transparent 78%, rgba(255, 255, 255, .12));
+        margin-bottom: 40px;
+    }
+}
+.boxes > i { color: var(--cian); transition: color .35s, text-shadow .35s, transform .35s; }
+.boxes > h3 { font-family: 'Orbitron', 'Montserrat', sans-serif; letter-spacing: 1px; }
+/* Brillo de espejo que cruza la tarjeta al pasar el mouse */
+.boxes::before,
+.boxes2::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .55), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+    z-index: 2;
+}
+.boxes:hover::before,
+.boxes2:hover::before { animation: espejo .8s ease-out; }
+@keyframes espejo { to { left: 130%; } }
+.boxes:hover {
+    background: linear-gradient(160deg, rgba(0, 240, 255, .16), rgba(255, 43, 214, .14)), var(--neg2);
+    color: var(--texto);
+    border-color: var(--rosa);
+    transform: translateY(-8px) perspective(600px) rotateX(6deg);
+    box-shadow: var(--brillo-rosa), inset 0 0 22px rgba(255, 43, 214, .2);
+}
+.boxes:hover > i {
+    color: var(--rosa);
+    text-shadow: var(--brillo-rosa);
+    transform: scale(1.12);
+}
+
+/* ---------- Frase ---------- */
+.quotes {
+    position: relative;
+    background: var(--neg);
+    border-top: 1px solid var(--rosa);
+    border-bottom: 1px solid var(--cian);
+    box-shadow: 0 0 30px rgba(255, 43, 214, .25), inset 0 0 80px rgba(0, 240, 255, .08);
+}
+.quotes > i {
+    color: var(--amarillo);
+    text-shadow: 0 0 12px var(--amarillo);
+}
+.parrafo-quote {
+    background: linear-gradient(90deg, var(--rosa), var(--cian), var(--lima));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.15em;
+}
+.quote-author {
+    color: var(--amarillo);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(249, 240, 2, .6);
+}
+
+/* ---------- Proyectos ---------- */
+.my-proyects { background: transparent; }
+.boxes2 {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 43, 214, .06), rgba(0, 240, 255, .05)), var(--neg2);
+    border: 1px solid rgba(255, 43, 214, .45);
+    border-radius: 6px;
+    color: var(--texto);
+    transition: transform .35s, box-shadow .35s, border-color .35s;
+}
+.boxes2 > img {
+    /* Las ilustraciones pasan a colores claros para que se vean sobre negro */
+    filter: invert(1) hue-rotate(180deg) drop-shadow(0 0 6px rgba(0, 240, 255, .5));
+    transition: transform .35s, filter .35s;
+}
+.boxes2 > p { font-family: 'Orbitron', 'Montserrat', sans-serif; letter-spacing: 1px; }
+.contenedor-imagenes>a:hover {
+    color: var(--cian);
+    border: 1px solid var(--cian);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--brillo-cian), inset 0 0 22px rgba(0, 240, 255, .15);
+}
+.contenedor-imagenes>a:hover > img {
+    transform: scale(1.06);
+    filter: invert(1) hue-rotate(180deg) drop-shadow(0 0 10px var(--rosa));
+}
+.contenedor-imagenes>a.boxes2:focus,
+.contenedor-imagenes>a.boxes2:focus-visible,
+.contenedor-imagenes>a.boxes2:active {
+    border: 1px solid var(--lima);
+    color: var(--lima);
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(198, 255, 0, .5);
+}
+
+/* ---------- Contacto ---------- */
+.column { background: transparent; }
+.conteiner-contact {
+    background: rgba(12, 12, 22, .88);
+    border: 1px solid rgba(0, 240, 255, .5);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 240, 255, .2), inset 0 0 40px rgba(255, 43, 214, .06);
+}
+.title-contact b { font-weight: 700; }
+.contact-items1>a { color: var(--texto); }
+.contact-items1>a:hover { color: var(--cian); text-shadow: var(--brillo-cian); }
+.devicon-github-original,
+.devicon-linkedin-plain,
+.far {
+    color: var(--cian);
+    background-color: rgba(0, 240, 255, .08);
+    border: 1px solid rgba(0, 240, 255, .4);
+    border-radius: 50%;
+}
+.contact-items1:hover .devicon-github-original,
+.contact-items1:hover .devicon-linkedin-plain,
+.contact-items1:hover .far {
+    background-color: var(--cian);
+    color: var(--neg);
+    box-shadow: var(--brillo-cian);
+}
+.box-name {
+    color: var(--cian);
+    font-family: 'Orbitron', 'Montserrat', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.name-c,
+.email-type,
+.mensaje-box {
+    background: rgba(0, 0, 0, .6);
+    border: 1px solid rgba(255, 43, 214, .45);
+    border-radius: 4px;
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+}
+.name-c::placeholder,
+.email-type::placeholder,
+.mensaje-box::placeholder { color: #6c6c88; }
+input:focus,
+textarea:focus,
+a:focus {
+    box-shadow: var(--brillo-cian);
+    border-radius: 4px;
+}
+.name-c:focus,
+.email-type:focus,
+.mensaje-box:focus { border-color: var(--cian); }
+.contact-items1>a:focus { border-radius: 999px; }
+.buttom-send {
+    background: transparent;
+    color: var(--rosa);
+    border: 1px solid var(--rosa);
+    border-radius: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    min-width: 170px;
+    box-shadow: var(--brillo-rosa);
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    transition: background .2s, color .2s;
+}
+.buttom-send:hover {
+    background: var(--rosa);
+    color: var(--neg);
+}
+.mensaje-enviado { color: var(--lima); text-shadow: 0 0 8px rgba(198, 255, 0, .6); }
+
+/* ---------- Pie ---------- */
+footer {
+    background: var(--neg);
+    border-top: 1px solid var(--rosa);
+    box-shadow: 0 -10px 30px rgba(255, 43, 214, .15);
+}
+.footer-f a {
+    color: var(--gris);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+.footer-f a:hover { color: var(--cian); text-shadow: var(--brillo-cian); }
+.fa-mail-bulk, .fa-linkedin-in, .fa-github {
+    color: var(--cian);
+    background-color: transparent;
+    border: 1px solid var(--cian);
+    padding: 8px;
+    box-shadow: 0 0 8px rgba(0, 240, 255, .5);
+}
+.fa-mail-bulk:hover, .fa-linkedin-in:hover, .fa-github:hover {
+    background-color: var(--cian);
+    color: var(--neg);
+    border: 1px solid var(--cian);
+}
+.ultimo { color: var(--gris); }
+
+/* ---------- Celulares ---------- */
+@media(max-width:700px){
+    .section-presentacion { min-height: 0; padding-top: 7rem; }
+    .title-skills { padding-top: 3rem; }
+    #mi-name { font-size: 30px; letter-spacing: 1px; }
+    .barra-menu>li>.contacto11,
+    a.contacto1 { font-size: 11px; letter-spacing: 1px; }
+    .title-skills,
+    .misproyects { font-size: 26px; }
+    .title-contact { font-size: 26px; }
+    body { background-size: 32px 32px; }
+}
+
+/* Para quien prefiere menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =====================================================================
+   Más locura: cursor de neón, texto que se escribe solo y más glitch
+   ===================================================================== */
+/* Cursor de neón (lo crea js/cyberpunk.js, solo con mouse) */
+.con-cursor-neon, .con-cursor-neon * { cursor: none !important; }
+.cursor-punto,
+.cursor-aro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10000;
+    border-radius: 50%;
+}
+.cursor-punto {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: var(--lima);
+    box-shadow: 0 0 8px var(--lima), 0 0 16px var(--lima);
+}
+.cursor-aro {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 2px solid var(--cian);
+    box-shadow: 0 0 10px var(--cian), inset 0 0 8px rgba(0, 240, 255, .5);
+    transition: width .2s, height .2s, margin .2s, border-color .2s, box-shadow .2s, background .2s;
+}
+.cursor-aro.activo {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-color: var(--rosa);
+    background: rgba(255, 43, 214, .12);
+    box-shadow: 0 0 14px var(--rosa), inset 0 0 12px rgba(255, 43, 214, .5);
+}
+.cursor-aro.click {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+}
+
+/* Texto que se escribe solo: cursor de bloque lima */
+#mi-descripcion { min-height: 1.6em; color: var(--texto); }
+#mi-descripcion.escribiendo::after {
+    content: "";
+    display: inline-block;
+    width: .55em;
+    height: 1.05em;
+    margin-left: 4px;
+    vertical-align: -0.15em;
+    background: var(--lima);
+    box-shadow: 0 0 8px var(--lima);
+}
+#mi-descripcion::before {
+    content: "> ";
+    color: var(--rosa);
+}
+
+/* Glitch en los títulos: al pasar el mouse y cuando aparecen en pantalla */
+.glitch { position: relative; }
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; right: 0;
+    top: 0;
+    padding: inherit;
+    pointer-events: none;
+    opacity: 0;
+    text-shadow: none;
+}
+.glitch::before { color: var(--cian); }
+.glitch::after { color: var(--lima); }
+.glitch:hover::before,
+.glitch.glitch-ya::before { opacity: .85; animation: glitch-t1 .6s infinite steps(1); }
+.glitch:hover::after,
+.glitch.glitch-ya::after { opacity: .75; animation: glitch-t2 .5s infinite steps(1); }
+@keyframes glitch-t1 {
+    0% { clip-path: inset(10% 0 60% 0); transform: translate(-5px, -1px); }
+    25% { clip-path: inset(55% 0 20% 0); transform: translate(4px, 1px); }
+    50% { clip-path: inset(30% 0 45% 0); transform: translate(-3px, 0); }
+    75% { clip-path: inset(75% 0 5% 0); transform: translate(5px, -1px); }
+}
+@keyframes glitch-t2 {
+    0% { clip-path: inset(60% 0 10% 0); transform: translate(5px, 1px); }
+    33% { clip-path: inset(15% 0 65% 0); transform: translate(-4px, -1px); }
+    66% { clip-path: inset(40% 0 35% 0); transform: translate(3px, 0); }
+}
+.title-contact.glitch::before,
+.title-contact.glitch::after { left: 0; right: auto; }
+
+/* El nombre hace glitch más seguido y a veces se sacude entero */
+#mi-name::before { animation-duration: 2.2s; }
+#mi-name::after { animation-duration: 1.9s; }
+#mi-name { animation: parpadeo 6s infinite, sacudida 4.5s infinite; }
+@keyframes sacudida {
+    0%, 93%, 100% { transform: none; }
+    94% { transform: translate(-3px, 1px) skewX(-6deg); }
+    95% { transform: translate(4px, -1px) skewX(5deg); }
+    96% { transform: translate(-2px, 0); }
+}
