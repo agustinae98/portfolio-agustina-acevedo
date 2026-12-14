@@ -910,3 +910,56 @@ footer{
         width: 100%;
     }
 }
+
+/* Celulares: tarjetas de conocimientos y proyectos de a dos por fila,
+   para que la página no quede tan larga */
+@media(max-width:700px){
+    .skill-boxes,
+    .contenedor-imagenes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 92%;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+    .boxes,
+    a.boxes2 {
+        width: auto;
+        max-width: none;
+        margin: 0;
+    }
+    /* Si queda una tarjeta sola en la última fila, va centrada */
+    .boxes:last-child:nth-child(odd),
+    a.boxes2:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 6px);
+    }
+
+    /* Conocimientos: ícono y título más chicos */
+    .boxes > i {
+        font-size: 3rem;
+        margin-top: 20px;
+        margin-bottom: 8px;
+    }
+    .boxes > h3 {
+        font-size: 1rem;
+        margin: 0.5rem 0.5rem 1rem;
+        text-align: center;
+    }
+
+    /* Proyectos: imagen y texto más chicos */
+    a.boxes2 {
+        padding: 14px 0;
+    }
+    .contenedor-imagenes>a>img {
+        width: 80%;
+        height: auto;
+    }
+    .boxes2>p {
+        padding-top: 10px;
+        font-size: 0.9rem;
+        line-height: 1.25rem;
+    }
+}
