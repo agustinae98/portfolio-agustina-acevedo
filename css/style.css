@@ -641,6 +641,12 @@ a:focus
     justify-content: center;
     align-items: center;
     }
+.mensaje-enviado{
+    color: #15a0a0;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
     .buttom-send:hover{
         background-color: rgb(103, 180, 170);
         

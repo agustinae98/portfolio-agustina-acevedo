@@ -200,28 +200,34 @@
                 
                 <section class="contact-column">
                     <h2 class="title-contact"><b>Escribeme</b></h2>
-                    <form action="post">
+                    <form action="https://formsubmit.co/agustina.eacevedo1998@gmail.com" method="POST">
+                        <!-- Configuración de FormSubmit (envía los mensajes a mi correo) -->
+                        <input type="hidden" name="_subject" value="Nuevo mensaje desde tu portfolio">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_next" value="https://agustinae98.github.io/portfolio-true/?enviado=1#contacto">
+                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                         <div class="nombre-apellido">
                             <label for="" class="details">
-                                <p class="box-name">Nombre *</p>  <input class="name-c" type="text" name="name" required placeholder="p. ej.: Agustina">
+                                <p class="box-name">Nombre *</p>  <input class="name-c" type="text" name="Nombre" required placeholder="p. ej.: Agustina">
                             </label>
                             <label class="details"> <p class="box-name">Apellido *</p> 
-                                <input type="text" class="name-c" name="surname" required placeholder="p. ej.: Acevedo">
+                                <input type="text" class="name-c" name="Apellido" required placeholder="p. ej.: Acevedo">
                             </label>
                         </div>
 
                         <label for="" class="details1"> <p class="box-name">Email *</p>
-                            <input class="email-type" type="text" name="email" required placeholder="p. ej.: agustina.eacevedo1998@gmail.com">
+                            <input class="email-type" type="email" name="email" required placeholder="p. ej.: agustina.eacevedo1998@gmail.com">
 
                         </label>
                         
                         <label for="" class="details3"><p class="box-name">Mensaje *</p>
 
-                            <textarea class="mensaje-box" name="mensje" id="mensaje" cols="30" rows="10" required placeholder="Escriba un mensaje aqui"></textarea>
+                            <textarea class="mensaje-box" name="Mensaje" id="mensaje" cols="30" rows="10" required placeholder="Escriba un mensaje aqui"></textarea>
                            
                         </label>
+                        <p class="mensaje-enviado" id="mensajeEnviado" hidden>¡Gracias! Tu mensaje me llegó, te respondo pronto.</p>
+                        <input class="buttom-send" type="submit" value="Enviar">
                     </form>
-                    <input class="buttom-send" type="submit" value="Enviar" class="enviar">
 
                 </section>
 
@@ -250,6 +256,13 @@
 
     </footer>
     <!--Fin del footer-->
+    <script>
+        // Después de enviar el formulario, FormSubmit vuelve acá con ?enviado=1: muestra el aviso de gracias.
+        if (new URLSearchParams(location.search).has('enviado')) {
+            document.getElementById('mensajeEnviado').hidden = false;
+            history.replaceState(null, '', location.pathname + '#contacto');
+        }
+    </script>
 </body>
 
 </html>
