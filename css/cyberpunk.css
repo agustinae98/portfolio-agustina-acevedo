@@ -549,3 +549,119 @@ footer {
     95% { transform: translate(4px, -1px) skewX(5deg); }
     96% { transform: translate(-2px, 0); }
 }
+
+/* Botón de tema: sol amarillo neón en modo oscuro, luna violeta en modo claro */
+.boton-tema {
+    background: rgba(5, 5, 10, .7);
+    border: 1px solid var(--amarillo);
+    color: var(--amarillo);
+    box-shadow: 0 0 8px rgba(249, 240, 2, .5), inset 0 0 6px rgba(249, 240, 2, .2);
+}
+.boton-tema:hover { background: var(--amarillo); color: #05050a; }
+.boton-tema .icono-luna { display: none; }
+.modo-claro .boton-tema {
+    background: rgba(255, 255, 255, .8);
+    border-color: #7b2ff7;
+    color: #7b2ff7;
+    box-shadow: 0 0 8px rgba(123, 47, 247, .45);
+}
+.modo-claro .boton-tema:hover { background: #7b2ff7; color: #ffffff; }
+.modo-claro .boton-tema .icono-sol { display: none; }
+.modo-claro .boton-tema .icono-luna { display: block; }
+
+/* =====================================================================
+   MODO CLARO: misma estética cyberpunk (neón, glitch, grilla), sobre fondo claro.
+   Los neones se oscurecen un poco para que se lean bien sobre blanco.
+   ===================================================================== */
+html.modo-claro {
+    --neg: #f6f4ff;
+    --neg2: #ffffff;
+    --cian: #00a3c4;
+    --rosa: #e0109f;
+    --lima: #5f9e00;
+    --amarillo: #d18a00;
+    --texto: #b0127c;   /* letras rosadas en modo claro */
+    --gris: #a24f8a;
+    --brillo-cian: 0 0 4px rgba(0, 163, 196, .6), 0 0 14px rgba(0, 163, 196, .35);
+    --brillo-rosa: 0 0 4px rgba(224, 16, 159, .6), 0 0 14px rgba(224, 16, 159, .35);
+}
+.modo-claro body {
+    background-color: var(--neg);
+    background-image:
+        linear-gradient(rgba(0, 163, 196, .10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 16, 159, .08) 1px, transparent 1px);
+}
+.modo-claro body::after {
+    background: repeating-linear-gradient(to bottom, rgba(27, 20, 51, .025) 0 1px, transparent 1px 3px);
+}
+.modo-claro ::selection { color: #ffffff; }
+.modo-claro header {
+    background: rgba(255, 255, 255, .82);
+    border-bottom-color: rgba(0, 163, 196, .45);
+    box-shadow: 0 0 22px rgba(0, 163, 196, .15);
+}
+.modo-claro a.contacto1 { box-shadow: var(--brillo-rosa); }
+.modo-claro a.contacto1:hover,
+.modo-claro .boton-de-presentacion:hover,
+.modo-claro .buttom-send:hover { color: #ffffff; }
+.modo-claro #mi-name {
+    text-shadow: 0 0 6px rgba(0, 163, 196, .45), 3px 3px 0 rgba(224, 16, 159, .55);
+}
+.modo-claro .boton-de-presentacion { box-shadow: 0 0 6px rgba(95, 158, 0, .5); }
+.modo-claro .programmer {
+    filter: drop-shadow(0 0 10px rgba(0, 163, 196, .35)) drop-shadow(0 0 22px rgba(224, 16, 159, .25));
+}
+.modo-claro .title-skills,
+.modo-claro .misproyects,
+.modo-claro .title-contact {
+    text-shadow: 0 0 10px rgba(224, 16, 159, .3), 2px 2px 0 rgba(0, 163, 196, .4);
+}
+.modo-claro .boxes,
+.modo-claro .boxes2 {
+    background: linear-gradient(160deg, rgba(0, 163, 196, .07), rgba(224, 16, 159, .06)), #ffffff;
+    box-shadow: 0 4px 18px rgba(27, 20, 51, .06);
+}
+.modo-claro .boxes:hover {
+    background: linear-gradient(160deg, rgba(0, 163, 196, .14), rgba(224, 16, 159, .12)), #ffffff;
+    box-shadow: var(--brillo-rosa);
+}
+.modo-claro .boxes::before,
+.modo-claro .boxes2::before {
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .9), rgba(0, 163, 196, .25), transparent);
+}
+@media(min-width:701px){
+    .modo-claro .boxes { -webkit-box-reflect: below 4px linear-gradient(transparent 80%, rgba(27, 20, 51, .10)); }
+}
+/* En modo claro las ilustraciones se ven con sus colores originales */
+.modo-claro .boxes2 > img { filter: drop-shadow(0 0 6px rgba(0, 163, 196, .35)); }
+.modo-claro .contenedor-imagenes>a:hover > img { filter: drop-shadow(0 0 10px rgba(224, 16, 159, .5)); }
+.modo-claro .contenedor-imagenes>a:hover { box-shadow: var(--brillo-cian); }
+.modo-claro .quotes {
+    background: linear-gradient(120deg, rgba(224, 16, 159, .07), rgba(0, 163, 196, .08)), #ffffff;
+    box-shadow: 0 0 26px rgba(224, 16, 159, .15);
+}
+.modo-claro .quotes > i,
+.modo-claro .quote-author { text-shadow: none; }
+.modo-claro .conteiner-contact {
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 0 26px rgba(0, 163, 196, .18);
+}
+.modo-claro .name-c,
+.modo-claro .email-type,
+.modo-claro .mensaje-box { background: #ffffff; }
+.modo-claro .name-c::placeholder,
+.modo-claro .email-type::placeholder,
+.modo-claro .mensaje-box::placeholder { color: #9a96b3; }
+.modo-claro .contact-items1:hover .devicon-github-original,
+.modo-claro .contact-items1:hover .devicon-linkedin-plain,
+.modo-claro .contact-items1:hover .far,
+.modo-claro .fa-mail-bulk:hover,
+.modo-claro .fa-linkedin-in:hover,
+.modo-claro .fa-github:hover { color: #ffffff; }
+.modo-claro footer {
+    background: #ffffff;
+    box-shadow: 0 -8px 24px rgba(224, 16, 159, .10);
+}
+.modo-claro .mensaje-enviado { text-shadow: none; }
+.modo-claro .cursor-punto { box-shadow: 0 0 6px var(--lima); }
+.modo-claro .cursor-aro { box-shadow: 0 0 8px var(--cian); }

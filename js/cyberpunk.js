@@ -83,3 +83,20 @@
         titulos.forEach(function (t) { obs.observe(t); });
     }
 })();
+
+/* ---------- Modo oscuro / modo claro (los dos con estética cyberpunk) ---------- */
+(function () {
+    var boton = document.getElementById('cambiarTema');
+    if (!boton) return;
+    function etiqueta() {
+        var texto = document.documentElement.classList.contains('modo-claro') ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro';
+        boton.setAttribute('aria-label', texto);
+        boton.title = texto;
+    }
+    etiqueta();
+    boton.addEventListener('click', function () {
+        var claro = document.documentElement.classList.toggle('modo-claro');
+        etiqueta();
+        try { localStorage.setItem('tema', claro ? 'claro' : 'oscuro'); } catch (e) {}
+    });
+})();
